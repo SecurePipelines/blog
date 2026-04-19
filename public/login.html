@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Writer Login - DevCloudX Blog</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Courier New', monospace;
+      background: linear-gradient(180deg, #0a0e27 0%, #0f1b3c 50%, #050811 100%);
+      color: #e0f7ff;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(200px circle at 20% 30%, rgba(0, 217, 255, 0.05) 0%, transparent 50%),
+        radial-gradient(300px circle at 80% 70%, rgba(255, 0, 110, 0.03) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: rgba(10, 14, 39, 0.85);
+      padding: 1rem 2rem;
+      z-index: 100;
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(0, 217, 255, 0.2);
+      box-shadow: 0 4px 30px rgba(0, 217, 255, 0.1);
+    }
+
+    .nav-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5em;
+      font-weight: 700;
+      background: linear-gradient(135deg, #00D9FF 0%, #FF006E 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: 0 0 20px rgba(0, 217, 255, 0.5);
+      letter-spacing: 2px;
+    }
+
+    .nav-links a {
+      color: #a0d5ff;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      font-weight: 500;
+      font-size: 0.9em;
+      letter-spacing: 1px;
+    }
+
+    .nav-links a:hover {
+      color: #00D9FF;
+      text-shadow: 0 0 10px rgba(0, 217, 255, 0.8);
+    }
+
+    .login-container {
+      width: 100%;
+      max-width: 450px;
+      background: rgba(10, 14, 39, 0.4);
+      border: 1px solid rgba(0, 217, 255, 0.2);
+      border-radius: 4px;
+      padding: 40px;
+      box-shadow: 0 0 30px rgba(0, 217, 255, 0.1);
+      margin-top: 60px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .login-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .login-header h1 {
+      font-size: 1.8em;
+      color: #00D9FF;
+      margin-bottom: 10px;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    .login-header p {
+      color: #a0d5ff;
+      font-size: 0.95em;
+      letter-spacing: 0.5px;
+    }
+
+    .form-group {
+      margin-bottom: 25px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 10px;
+      color: #a0d5ff;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid rgba(0, 217, 255, 0.3);
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+      font-size: 1em;
+      background: rgba(10, 14, 39, 0.6);
+      color: #d0e8ff;
+      transition: all 0.3s ease;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: #00D9FF;
+      box-shadow: 0 0 15px rgba(0, 217, 255, 0.3);
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 14px;
+      background: rgba(0, 217, 255, 0.2);
+      border: 1px solid rgba(0, 217, 255, 0.5);
+      color: #00D9FF;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 1em;
+      font-weight: 700;
+      font-family: 'Courier New', monospace;
+      letter-spacing: 1px;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 10px rgba(0, 217, 255, 0.3);
+    }
+
+    .login-btn:hover {
+      background: rgba(0, 217, 255, 0.3);
+      box-shadow: 0 0 20px rgba(0, 217, 255, 0.5);
+      color: #fff;
+    }
+
+    .signup-link {
+      text-align: center;
+      margin-top: 20px;
+      color: #a0d5ff;
+    }
+
+    .signup-link a {
+      color: #FF006E;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .signup-link a:hover {
+      text-shadow: 0 0 10px rgba(255, 0, 110, 0.8);
+    }
+
+    .message {
+      padding: 15px;
+      border-radius: 4px;
+      margin-bottom: 20px;
+      display: none;
+      font-weight: 600;
+    }
+
+    .success-message {
+      background: rgba(0, 217, 255, 0.2);
+      border: 1px solid rgba(0, 217, 255, 0.4);
+      color: #7dd3fc;
+    }
+
+    .error-message {
+      background: rgba(255, 0, 110, 0.2);
+      border: 1px solid rgba(255, 0, 110, 0.4);
+      color: #FF99DD;
+    }
+
+    .pending-message {
+      background: rgba(255, 0, 110, 0.15);
+      border: 1px solid rgba(255, 0, 110, 0.3);
+      color: #FFB3DD;
+      padding: 15px;
+      border-radius: 4px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-content">
+      <div class="logo">DevCloudX</div>
+      <div class="nav-links">
+        <a href="/">Blog</a>
+        <a href="/signup">Signup</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="login-container">
+    <div class="login-header">
+      <h1>Writer Login</h1>
+      <p>Access your articles dashboard</p>
+    </div>
+
+    <div id="error-message" class="message error-message"></div>
+    <div id="success-message" class="message success-message"></div>
+
+    <form id="login-form">
+      <div class="form-group">
+        <label for="email">Email Address *</label>
+        <input type="email" id="email" name="email" required placeholder="your@email.com">
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password *</label>
+        <input type="password" id="password" name="password" required placeholder="Your password">
+      </div>
+
+      <button type="submit" class="login-btn">Login to Write</button>
+    </form>
+
+    <div id="pending-info" class="pending-message" style="display: none;">
+      ⏳ Your account is waiting for admin approval. You'll be able to write once approved.
+    </div>
+
+    <div class="signup-link">
+      Not a writer yet? <a href="/signup">Request access</a>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('login-form');
+    const errorMsg = document.getElementById('error-message');
+    const successMsg = document.getElementById('success-message');
+    const pendingInfo = document.getElementById('pending-info');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+
+      try {
+        const response = await fetch('/api/writers/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          if (data.status === 'pending') {
+            pendingInfo.style.display = 'block';
+            errorMsg.style.display = 'none';
+            return;
+          }
+          throw new Error(data.error || 'Login failed');
+        }
+
+        // Save token to localStorage
+        localStorage.setItem('writerToken', data.token);
+        localStorage.setItem('writerEmail', email);
+
+        successMsg.textContent = '✅ Login successful! Redirecting...';
+        successMsg.style.display = 'block';
+        errorMsg.style.display = 'none';
+
+        setTimeout(() => {
+          window.location.href = '/write';
+        }, 1500);
+      } catch (error) {
+        errorMsg.textContent = '❌ ' + error.message;
+        errorMsg.style.display = 'block';
+        successMsg.style.display = 'none';
+        pendingInfo.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>

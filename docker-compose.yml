@@ -1,0 +1,76 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    container_name: devcloudx-app
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      NODE_ENV: ${NODE_ENV:-development}
+      PORT: 3000
+      DB_USER: ${DB_USER:-devcloudx}
+      DB_PASSWORD: ${DB_PASSWORD:-devcloudx123}
+      DB_NAME: ${DB_NAME:-devcloudx_db}
+      DB_HOST: postgres
+      DB_PORT: 5432
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - devcloudx-network
+    volumes:
+      - .:/app
+      - /app/node_modules
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  postgres:
+    image: postgres:15-alpine
+    container_name: devcloudx-db
+    environment:
+      POSTGRES_USER: ${DB_USER:-devcloudx}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-devcloudx123}
+      POSTGRES_DB: ${DB_NAME:-devcloudx_db}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-devcloudx}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - devcloudx-network
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: devcloudx-pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL:-admin@devcloudx.com}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD:-admin123}
+    ports:
+      - "5050:80"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - devcloudx-network
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+
+volumes:
+  postgres_data:
+    driver: local
+  pgadmin_data:
+    driver: local
+
+networks:
+  devcloudx-network:
+    driver: bridge

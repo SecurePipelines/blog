@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - DevCloudX</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Courier New', monospace;
+      background: linear-gradient(180deg, #0a0e27 0%, #0f1b3c 50%, #050811 100%);
+      color: #e0f7ff;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(200px circle at 20% 30%, rgba(0, 217, 255, 0.05) 0%, transparent 50%),
+        radial-gradient(300px circle at 80% 70%, rgba(255, 0, 110, 0.03) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    nav {
+      background: rgba(10, 14, 39, 0.85);
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(0, 217, 255, 0.2);
+      box-shadow: 0 4px 30px rgba(0, 217, 255, 0.1);
+    }
+
+    .nav-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5em;
+      font-weight: 700;
+      background: linear-gradient(135deg, #00D9FF 0%, #FF006E 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: 0 0 20px rgba(0, 217, 255, 0.5);
+      letter-spacing: 2px;
+    }
+
+    .nav-links a {
+      color: #a0d5ff;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      font-weight: 500;
+      font-size: 0.9em;
+      letter-spacing: 1px;
+    }
+
+    .nav-links a:hover {
+      color: #00D9FF;
+      text-shadow: 0 0 10px rgba(0, 217, 255, 0.8);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .header h1 {
+      font-size: 2.5em;
+      background: linear-gradient(135deg, #00D9FF 0%, #FF006E 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 10px;
+      font-weight: 800;
+    }
+
+    .header p {
+      color: #a0d5ff;
+      letter-spacing: 0.5px;
+    }
+
+    .section {
+      background: rgba(10, 14, 39, 0.4);
+      border: 1px solid rgba(0, 217, 255, 0.2);
+      border-radius: 4px;
+      padding: 30px;
+      margin-bottom: 30px;
+      box-shadow: 0 0 30px rgba(0, 217, 255, 0.1);
+    }
+
+    .section-title {
+      font-size: 1.5em;
+      color: #00D9FF;
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 2px solid rgba(0, 217, 255, 0.3);
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .writer-card {
+      background: rgba(10, 14, 39, 0.3);
+      border: 1px solid rgba(0, 217, 255, 0.2);
+      border-radius: 4px;
+      padding: 20px;
+      margin-bottom: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .writer-info h3 {
+      color: #ffffff;
+      margin-bottom: 8px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .writer-info p {
+      color: #a0d5ff;
+      font-size: 0.95em;
+      margin: 5px 0;
+      letter-spacing: 0.3px;
+    }
+
+    .writer-expertise {
+      color: #66f4ff;
+      font-size: 0.9em;
+      font-style: italic;
+      margin-top: 8px;
+    }
+
+    .writer-status {
+      padding: 5px 12px;
+      border-radius: 4px;
+      font-size: 0.85em;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      margin-bottom: 10px;
+    }
+
+    .status-pending {
+      background: rgba(255, 0, 110, 0.2);
+      color: #FF99DD;
+      border: 1px solid rgba(255, 0, 110, 0.3);
+    }
+
+    .status-approved {
+      background: rgba(0, 217, 255, 0.2);
+      color: #7dd3fc;
+      border: 1px solid rgba(0, 217, 255, 0.3);
+    }
+
+    .writer-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    button {
+      padding: 10px 18px;
+      border: 1px solid rgba(0, 217, 255, 0.5);
+      border-radius: 4px;
+      background: rgba(0, 217, 255, 0.1);
+      color: #00D9FF;
+      cursor: pointer;
+      font-family: 'Courier New', monospace;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      transition: all 0.3s ease;
+      font-size: 0.9em;
+    }
+
+    button:hover {
+      background: rgba(0, 217, 255, 0.2);
+      box-shadow: 0 0 15px rgba(0, 217, 255, 0.3);
+    }
+
+    .btn-reject {
+      border-color: rgba(255, 0, 110, 0.5);
+      background: rgba(255, 0, 110, 0.1);
+      color: #FF006E;
+    }
+
+    .btn-reject:hover {
+      background: rgba(255, 0, 110, 0.2);
+      box-shadow: 0 0 15px rgba(255, 0, 110, 0.3);
+    }
+
+    .empty-message {
+      text-align: center;
+      color: #a0d5ff;
+      padding: 40px 20px;
+      font-size: 1.1em;
+      letter-spacing: 0.5px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    .stat-box {
+      background: rgba(10, 14, 39, 0.3);
+      border: 1px solid rgba(0, 217, 255, 0.2);
+      border-radius: 4px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 2.5em;
+      font-weight: 800;
+      color: #00D9FF;
+      margin-bottom: 10px;
+    }
+
+    .stat-label {
+      color: #a0d5ff;
+      letter-spacing: 0.5px;
+    }
+
+    .logout-btn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: rgba(255, 0, 110, 0.2);
+      border: 1px solid rgba(255, 0, 110, 0.5);
+      color: #FF006E;
+      padding: 12px 25px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-family: 'Courier New', monospace;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 10px rgba(255, 0, 110, 0.3);
+    }
+
+    .logout-btn:hover {
+      background: rgba(255, 0, 110, 0.3);
+      box-shadow: 0 0 20px rgba(255, 0, 110, 0.5);
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-content">
+      <div class="logo">DevCloudX Admin</div>
+      <div class="nav-links">
+        <a href="/">Blog</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="header">
+      <h1>Writer Management Dashboard</h1>
+      <p>Approve and manage contributor access</p>
+    </div>
+
+    <div class="stats">
+      <div class="stat-box">
+        <div class="stat-number" id="pending-count">0</div>
+        <div class="stat-label">Pending Approvals</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number" id="approved-count">0</div>
+        <div class="stat-label">Approved Writers</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number" id="rejected-count">0</div>
+        <div class="stat-label">Rejected</div>
+      </div>
+    </div>
+
+    <!-- Pending Approvals -->
+    <div class="section">
+      <h2 class="section-title">⏳ Pending Approvals</h2>
+      <div id="pending-writers"></div>
+    </div>
+
+    <!-- Approved Writers -->
+    <div class="section">
+      <h2 class="section-title">✅ Approved Writers</h2>
+      <div id="approved-writers"></div>
+    </div>
+
+    <!-- Rejected -->
+    <div class="section">
+      <h2 class="section-title">❌ Rejected</h2>
+      <div id="rejected-writers"></div>
+    </div>
+  </div>
+
+  <button class="logout-btn" onclick="logout()">Logout</button>
+
+  <script>
+    let allWriters = [];
+
+    // Check admin access (basic check)
+    async function checkAccess() {
+      const adminCode = sessionStorage.getItem('adminAccess');
+      if (!adminCode) {
+        const code = prompt('Enter admin code to access dashboard:');
+        if (code === 'devcloudx-admin-2024') {
+          sessionStorage.setItem('adminAccess', 'true');
+        } else {
+          alert('Invalid admin code');
+          window.location.href = '/';
+          return;
+        }
+      }
+      loadWriters();
+    }
+
+    async function loadWriters() {
+      try {
+        const response = await fetch('/api/admin/writers');
+        if (!response.ok) throw new Error('Failed to load writers');
+
+        allWriters = await response.json();
+        renderWriters();
+      } catch (error) {
+        console.error('Error loading writers:', error);
+      }
+    }
+
+    function renderWriters() {
+      const pending = allWriters.filter(w => w.status === 'pending');
+      const approved = allWriters.filter(w => w.status === 'approved');
+      const rejected = allWriters.filter(w => w.status === 'rejected');
+
+      // Update stats
+      document.getElementById('pending-count').textContent = pending.length;
+      document.getElementById('approved-count').textContent = approved.length;
+      document.getElementById('rejected-count').textContent = rejected.length;
+
+      // Render writers
+      document.getElementById('pending-writers').innerHTML = renderWriterList(pending);
+      document.getElementById('approved-writers').innerHTML = renderWriterList(approved);
+      document.getElementById('rejected-writers').innerHTML = renderWriterList(rejected);
+    }
+
+    function renderWriterList(writers) {
+      if (writers.length === 0) {
+        return '<div class="empty-message">No writers in this category</div>';
+      }
+
+      return writers.map(writer => `
+        <div class="writer-card">
+          <div class="writer-info">
+            <div class="writer-status ${`status-${writer.status}`}">${writer.status.toUpperCase()}</div>
+            <h3>${writer.name}</h3>
+            <p>📧 ${writer.email}</p>
+            <p class="writer-expertise">🎯 ${writer.expertise}</p>
+            <p style="color: #7dd3fc; font-size: 0.85em;">Requested: ${new Date(writer.createdAt).toLocaleDateString()}</p>
+          </div>
+          <div class="writer-actions">
+            ${writer.status === 'pending' ? `
+              <button onclick="approveWriter('${writer.email}')">Approve</button>
+              <button class="btn-reject" onclick="rejectWriter('${writer.email}')">Reject</button>
+            ` : `
+              <button onclick="resetWriter('${writer.email}')" style="background: rgba(255, 0, 110, 0.1); border-color: rgba(255, 0, 110, 0.5); color: #FF006E;">Reset</button>
+            `}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function approveWriter(email) {
+      try {
+        const password = prompt('Set password for this writer (they will be notified):');
+        if (!password) return;
+
+        const response = await fetch('/api/admin/writers/approve', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+
+        if (!response.ok) throw new Error('Failed to approve');
+
+        alert('✅ Writer approved! They will be notified to login with this password.');
+        loadWriters();
+      } catch (error) {
+        alert('Error: ' + error.message);
+      }
+    }
+
+    async function rejectWriter(email) {
+      if (!confirm('Are you sure you want to reject this writer?')) return;
+
+      try {
+        const response = await fetch('/api/admin/writers/reject', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email })
+        });
+
+        if (!response.ok) throw new Error('Failed to reject');
+
+        alert('❌ Writer rejected.');
+        loadWriters();
+      } catch (error) {
+        alert('Error: ' + error.message);
+      }
+    }
+
+    async function resetWriter(email) {
+      if (!confirm('Reset status to pending? (They will need re-approval)')) return;
+
+      try {
+        const response = await fetch('/api/admin/writers/reset', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email })
+        });
+
+        if (!response.ok) throw new Error('Failed to reset');
+
+        alert('Writer status reset to pending.');
+        loadWriters();
+      } catch (error) {
+        alert('Error: ' + error.message);
+      }
+    }
+
+    function logout() {
+      sessionStorage.removeItem('adminAccess');
+      window.location.href = '/';
+    }
+
+    // Load on page start
+    checkAccess();
+  </script>
+</body>
+</html>

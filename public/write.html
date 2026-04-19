@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Write Article - DevCloudX Blog</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Courier New', monospace;
+      background: linear-gradient(180deg, #0a0e27 0%, #0f1b3c 50%, #050811 100%);
+      color: #e0f7ff;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(200px circle at 20% 30%, rgba(0, 217, 255, 0.05) 0%, transparent 50%),
+        radial-gradient(300px circle at 80% 70%, rgba(255, 0, 110, 0.03) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* Navigation */
+    nav {
+      background: rgba(10, 14, 39, 0.85);
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(0, 217, 255, 0.2);
+      box-shadow: 0 4px 30px rgba(0, 217, 255, 0.1);
+    }
+
+    .nav-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5em;
+      font-weight: 700;
+      background: linear-gradient(135deg, #00D9FF 0%, #FF006E 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: 0 0 20px rgba(0, 217, 255, 0.5);
+      letter-spacing: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: #a0d5ff;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      font-weight: 500;
+      font-size: 0.9em;
+      letter-spacing: 1px;
+    }
+
+    .nav-links a:hover {
+      color: #00D9FF;
+      text-shadow: 0 0 10px rgba(0, 217, 255, 0.8);
+    }
+
+    .write-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .write-header {
+      background: rgba(10, 14, 39, 0.4);
+      border: 1px solid rgba(0, 217, 255, 0.2);
+      padding: 30px;
+      border-radius: 4px;
+      margin-bottom: 30px;
+      box-shadow: 0 0 30px rgba(0, 217, 255, 0.1);
+    }
+
+    .write-header h1 {
+      margin: 0 0 10px 0;
+      color: #00D9FF;
+      font-size: 2em;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .write-header p {
+      margin: 0;
+      color: #a0d5ff;
+      letter-spacing: 0.5px;
+    }
+
+    .editor-section {
+      background: rgba(10, 14, 39, 0.4);
+      border: 1px solid rgba(0, 217, 255, 0.2);
+      padding: 30px;
+      border-radius: 4px;
+      box-shadow: 0 0 30px rgba(0, 217, 255, 0.1);
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-size: 1.2em;
+      color: #00D9FF;
+      margin: 0 0 20px 0;
+      padding-bottom: 15px;
+      border-bottom: 2px solid rgba(0, 217, 255, 0.3);
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #a0d5ff;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid rgba(0, 217, 255, 0.3);
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+      font-size: 1em;
+      box-sizing: border-box;
+      background: rgba(10, 14, 39, 0.6);
+      color: #d0e8ff;
+      transition: all 0.3s ease;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: #00D9FF;
+      box-shadow: 0 0 15px rgba(0, 217, 255, 0.3);
+    }
+
+    .form-group textarea {
+      min-height: 400px;
+      font-family: 'Courier New', monospace;
+      resize: vertical;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .form-group small {
+      display: block;
+      margin-top: 5px;
+      color: #7dd3fc;
+      font-size: 0.9em;
+      letter-spacing: 0.3px;
+    }
+
+    .editor-controls {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    button {
+      padding: 12px 24px;
+      border: 1px solid rgba(0, 217, 255, 0.5);
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 1em;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      font-family: 'Courier New', monospace;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-publish {
+      background: rgba(0, 217, 255, 0.2);
+      color: #00D9FF;
+      box-shadow: 0 0 10px rgba(0, 217, 255, 0.3);
+    }
+
+    .btn-publish:hover {
+      background: rgba(0, 217, 255, 0.3);
+      box-shadow: 0 0 20px rgba(0, 217, 255, 0.5);
+      color: #fff;
+    }
+
+    .btn-preview {
+      background: rgba(255, 0, 110, 0.1);
+      color: #FF006E;
+      border: 1px solid rgba(255, 0, 110, 0.5);
+      box-shadow: 0 0 10px rgba(255, 0, 110, 0.2);
+    }
+
+    .btn-preview:hover {
+      background: rgba(255, 0, 110, 0.2);
+      box-shadow: 0 0 20px rgba(255, 0, 110, 0.4);
+      color: #fff;
+    }
+
+    .btn-reset {
+      background: transparent;
+      color: #7dd3fc;
+      border: 1px solid rgba(0, 217, 255, 0.3);
+    }
+
+    .btn-reset:hover {
+      background: rgba(0, 217, 255, 0.1);
+      border-color: rgba(0, 217, 255, 0.5);
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .help-text {
+      background: rgba(0, 217, 255, 0.1);
+      border-left: 4px solid #00D9FF;
+      border-radius: 4px;
+      padding: 15px;
+      margin-bottom: 20px;
+      color: #a0d5ff;
+      font-size: 0.95em;
+    }
+
+    .help-text h4 {
+      margin: 0 0 10px 0;
+      color: #00D9FF;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .help-text code {
+      background: rgba(0, 217, 255, 0.1);
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-family: 'Courier New', monospace;
+      color: #66f4ff;
+      border: 1px solid rgba(0, 217, 255, 0.2);
+    }
+
+    .success-message {
+      background: rgba(0, 217, 255, 0.2);
+      color: #7dd3fc;
+      border: 1px solid rgba(0, 217, 255, 0.4);
+      padding: 15px;
+      border-radius: 4px;
+      margin-bottom: 20px;
+      display: none;
+    }
+
+    .error-message {
+      background: rgba(255, 0, 110, 0.2);
+      color: #FF99DD;
+      border: 1px solid rgba(255, 0, 110, 0.4);
+      padding: 15px;
+      border-radius: 4px;
+      margin-bottom: 20px;
+      display: none;
+    }
+
+    .back-btn {
+      color: #00D9FF;
+      text-decoration: none;
+      margin-bottom: 20px;
+      display: inline-block;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .back-btn:hover {
+      color: #FF006E;
+      text-shadow: 0 0 10px rgba(0, 217, 255, 0.6);
+    }
+
+    .back-btn::before {
+      content: '← ';
+    }
+
+    .tab-buttons {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      padding: 10px 20px;
+      background: rgba(0, 217, 255, 0.1);
+      border: 1px solid rgba(0, 217, 255, 0.3);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      color: #7dd3fc;
+      font-family: 'Courier New', monospace;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .tab-btn.active {
+      background: rgba(0, 217, 255, 0.3);
+      border-color: #00D9FF;
+      color: #00D9FF;
+      box-shadow: 0 0 10px rgba(0, 217, 255, 0.3);
+    }
+
+    .preview-area {
+      min-height: 400px;
+      border: 1px solid rgba(0, 217, 255, 0.3);
+      border-radius: 4px;
+      padding: 20px;
+      background: rgba(10, 14, 39, 0.4);
+      line-height: 1.8;
+      display: none;
+      color: #d0e8ff;
+    }
+
+    .preview-area.active {
+      display: block;
+    }
+
+    .preview-area h2 {
+      margin-top: 20px;
+      border-bottom: 2px solid rgba(0, 217, 255, 0.3);
+      padding-bottom: 10px;
+      color: #00D9FF;
+    }
+
+    footer {
+      background: linear-gradient(135deg, rgba(10, 14, 39, 0.9) 0%, rgba(15, 27, 60, 0.9) 100%);
+      border-top: 1px solid rgba(0, 217, 255, 0.2);
+      padding: 40px 20px;
+      text-align: center;
+      margin-top: 60px;
+    }
+
+    footer p {
+      color: #a0d5ff;
+      margin: 10px 0;
+      letter-spacing: 0.5px;
+    }
+
+    footer a {
+      color: #00D9FF;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    footer a:hover {
+      color: #FF006E;
+      text-shadow: 0 0 10px rgba(0, 217, 255, 0.6);
+    }
+
+    @media (max-width: 768px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .editor-controls {
+        grid-template-columns: 1fr;
+      }
+
+      .button-group {
+        flex-direction: column;
+        width: 100%;
+      }
+
+      button {
+        width: 100%;
+      }
+
+      .write-container {
+        padding: 10px;
+      }
+
+      .editor-section {
+        padding: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-content">
+      <div class="logo">DevCloudX</div>
+      <div class="nav-links">
+        <a href="/">Blog</a>
+      </div>
+    </div>
+  </nav>
+
+  <a href="/" class="back-btn" style="display: block; padding: 20px 0; max-width: 1200px; margin: 0 auto;">Back to Blog</a>
+
+  <div class="write-container">
+    <div class="write-header">
+      <h1>✎ Write a New Article</h1>
+      <p>Share your knowledge about DevOps, Cloud, AI, and Automation</p>
+    </div>
+
+    <div id="success-message" class="success-message">
+      Your article has been created! <a href="/" style="color: inherit; font-weight: bold;">View all posts</a>
+    </div>
+
+    <div id="error-message" class="error-message"></div>
+
+    <form id="write-form">
+      <!-- Metadata Section -->
+      <div class="editor-section">
+        <h3 class="section-title">Article Metadata</h3>
+
+        <div class="form-group">
+          <label for="title">Article Title *</label>
+          <input type="text" id="title" name="title" required placeholder="e.g., Getting Started with Kubernetes">
+          <small>Give your article a clear, descriptive title</small>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="author">Author *</label>
+            <input type="text" id="author" name="author" required placeholder="Your name">
+          </div>
+
+          <div class="form-group">
+            <label for="category">Category *</label>
+            <select id="category" name="category" required>
+              <option value="">Select a category</option>
+              <option value="DevOps">DevOps</option>
+              <option value="DevSecOps">DevSecOps</option>
+              <option value="Cloud">Cloud</option>
+              <option value="AI">AI</option>
+              <option value="Automation">Automation</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="excerpt">Excerpt *</label>
+          <textarea id="excerpt" name="excerpt" required placeholder="A short summary of your article (1-2 sentences)"></textarea>
+          <small>This appears in post listings</small>
+        </div>
+
+        <div class="form-group">
+          <label for="tags">Tags (comma-separated)</label>
+          <input type="text" id="tags" name="tags" placeholder="e.g., kubernetes, docker, containers">
+          <small>Help readers find your article with relevant tags</small>
+        </div>
+      </div>
+
+      <!-- Content Section -->
+      <div class="editor-section">
+        <h3 class="section-title">Article Content</h3>
+
+        <div class="help-text">
+          <h4>Markdown Formatting Guide</h4>
+          <p>
+            <strong># Heading 1</strong> | <strong>## Heading 2</strong> | <strong>**bold**</strong> | <strong>*italic*</strong> | <strong>[Link](url)</strong> |
+            <strong>\`code\`</strong> | <strong>- list items</strong> | <strong>>> blockquote</strong>
+          </p>
+        </div>
+
+        <div class="tab-buttons">
+          <button type="button" class="tab-btn active" data-tab="write">✎ Write</button>
+          <button type="button" class="tab-btn" data-tab="preview">👁 Preview</button>
+        </div>
+
+        <div id="write-tab" class="tab-content">
+          <textarea id="content" name="content" required placeholder="Write your article in Markdown format..."></textarea>
+        </div>
+
+        <div id="preview-tab" class="tab-content preview-area" id="preview-area"></div>
+      </div>
+
+      <!-- Controls Section -->
+      <div class="editor-section">
+        <div class="editor-controls">
+          <div class="button-group">
+            <button type="submit" class="btn-publish">📤 Publish Article</button>
+            <button type="reset" class="btn-reset">↺ Clear Form</button>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>DevCloudX Blog - Insights for Cloud Innovation</p>
+    <p>Built with ❤️ to empower cloud teams and accelerate DevOps excellence</p>
+    <p><a href="/">← Back to blog</a></p>
+  </footer>
+
+  <script>
+    const form = document.getElementById('write-form');
+    const contentTextarea = document.getElementById('content');
+    const previewArea = document.getElementById('preview-area');
+    const successMessage = document.getElementById('success-message');
+    const errorMessage = document.getElementById('error-message');
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const tabContents = document.querySelectorAll('.tab-content');
+
+    // Check authentication on page load
+    function checkAuth() {
+      const token = localStorage.getItem('writerToken');
+      if (!token) {
+        window.location.href = '/login';
+        return false;
+      }
+      return token;
+    }
+
+    // Logout function
+    function logout() {
+      localStorage.removeItem('writerToken');
+      localStorage.removeItem('writerEmail');
+      window.location.href = '/';
+    }
+
+    // Tab switching
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const tab = btn.dataset.tab;
+
+        // Update button states
+        tabButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        // Update content visibility
+        tabContents.forEach(content => content.classList.remove('active'));
+
+        if (tab === 'write') {
+          document.getElementById('write-tab').classList.add('active');
+        } else if (tab === 'preview') {
+          document.getElementById('preview-tab').classList.add('active');
+          updatePreview();
+        }
+      });
+    });
+
+    // Simple markdown to HTML converter (very basic)
+    function simpleMarkdownToHtml(markdown) {
+      let html = markdown
+        .replace(/^### (.*?)$/gm, '<h3>$1</h3>')
+        .replace(/^## (.*?)$/gm, '<h2>$1</h2>')
+        .replace(/^# (.*?)$/gm, '<h1>$1</h1>')
+        .replace(/\*\*(.*?)\*\*/gm, '<strong>$1</strong>')
+        .replace(/\*(.*?)\*/gm, '<em>$1</em>')
+        .replace(/\[(.*?)\]\((.*?)\)/gm, '<a href="$2">$1</a>')
+        .replace(/\`(.*?)\`/gm, '<code>$1</code>')
+        .replace(/\n\n/gm, '</p><p>')
+        .replace(/^- (.*?)$/gm, '<li>$1</li>')
+        .replace(/(<li>.*?<\/li>)/s, '<ul>$1</ul>');
+
+      return '<p>' + html + '</p>';
+    }
+
+    function updatePreview() {
+      const title = document.getElementById('title').value || 'Article Title';
+      const author = document.getElementById('author').value || 'Author Name';
+      const category = document.getElementById('category').value || 'Category';
+      const excerpt = document.getElementById('excerpt').value || 'Excerpt goes here...';
+      const content = contentTextarea.value;
+
+      const htmlContent = simpleMarkdownToHtml(content);
+
+      previewArea.innerHTML = `
+        <div style="border-bottom: 2px solid #00D9FF; padding-bottom: 20px; margin-bottom: 20px;">
+          <h1 style="margin: 0 0 10px 0; color: #00D9FF;">${title}</h1>
+          <small style="color: #a0d5ff;">By ${author} • ${category}</small>
+          <p style="font-style: italic; color: #7dd3fc; margin: 10px 0 0 0;">${excerpt}</p>
+        </div>
+        ${htmlContent}
+      `;
+    }
+
+    // Update preview as user types
+    contentTextarea.addEventListener('input', () => {
+      if (document.querySelector('.tab-btn[data-tab="preview"].active')) {
+        updatePreview();
+      }
+    });
+
+    // Form submission
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      // Check authentication
+      const token = checkAuth();
+      if (!token) return;
+
+      const title = document.getElementById('title').value;
+      const author = document.getElementById('author').value;
+      const category = document.getElementById('category').value;
+      const excerpt = document.getElementById('excerpt').value;
+      const tags = document.getElementById('tags').value.split(',').map(t => t.trim().toLowerCase()).filter(t => t);
+      const content = contentTextarea.value;
+
+      try {
+        errorMessage.style.display = 'none';
+
+        // Send to API
+        const response = await fetch('/api/articles/publish', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          },
+          body: JSON.stringify({
+            title,
+            author,
+            category,
+            excerpt,
+            tags,
+            content
+          })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.error || 'Failed to publish');
+        }
+
+        successMessage.textContent = `✅ ${data.message}`;
+        successMessage.style.display = 'block';
+        form.reset();
+
+        setTimeout(() => {
+          window.location.href = `/post/${data.slug}`;
+        }, 2000);
+      } catch (error) {
+        errorMessage.textContent = '❌ ' + error.message;
+        errorMessage.style.display = 'block';
+        successMessage.style.display = 'none';
+      }
+    });
+
+    // Check auth on page load
+    if (!checkAuth()) {
+      //redirect already handled
+    }
+  </script>
+
+${markdown}
+
+For now, articles are being created as markdown files. In a future update, we'll add automatic file creation.`);
+
+      // Copy to clipboard
+      navigator.clipboard.writeText(markdown).then(() => {
+        console.log('Content copied to clipboard!');
+      }).catch(err => {
+        console.error('Failed to copy:', err);
+      });
+
+      // Reset form
+      form.reset();
+      successMessage.style.display = 'none';
+    });
+  </script>
+</body>
+</html>
