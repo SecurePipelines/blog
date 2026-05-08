@@ -5,5 +5,12 @@
     "status": "approved",
     "passwordHash": "e076a363c1a88c362efebb37a551592f24c196dcf78295f8277e7c1a63cfe7ed",
     "createdAt": "2026-04-19T15:06:20.379Z"
+  },
+  {
+    "email": "techinfranex@gmail.com",
+    "expertise": "abc",
+    "status": "approved",
+    "passwordHash": "6f2e328f121894fd2ee9bcf20bf49b819bc97b3e837c67d56726ad7b2a86835b",
+    "createdAt": "2026-05-08T18:15:21.107Z"
   }
 ]
